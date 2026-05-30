@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner de Contenidos — Mi Destino Viajes · Junio 2026</title>
+  <meta name="description" content="Planner editorial mensual de Mi Destino Viajes. Calendario de contenidos, reels y campañas pagas.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="brand">
+      <img src="MiDestinoLogo.png" alt="Mi Destino Viajes" class="brand-logo" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>Mi Destino Viajes</h1>
+        <p>Planner de contenidos</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="save-indicator" id="saveIndicator">Guardado</span>
+      <span class="month-badge" id="monthBadge">Junio · 2026</span>
+    </div>
+  </header>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="calendar">📅 Calendario</button>
+    <button class="nav-btn" data-tab="reels">🎬 Reels</button>
+    <button class="nav-btn" data-tab="pillars">🗂 Pilares</button>
+    <button class="nav-btn" data-tab="ads">📣 Campañas pagas</button>
+    <button class="nav-btn" data-tab="settings">⚙ Configuración</button>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- TAB: CALENDARIO -->
+    <section class="tab-content active" id="tab-calendar">
+      <div class="section-header">
+        <div>
+          <h2>Calendario editorial</h2>
+          <div class="subtitle">22 días hábiles · click en cualquier post para ver y editar el detalle completo</div>
+        </div>
+      </div>
+      <div class="metrics" id="metricsRow"></div>
+      <div id="calendarBody"></div>
+    </section>
+
+    <!-- TAB: REELS -->
+    <section class="tab-content" id="tab-reels">
+      <div class="section-header">
+        <div>
+          <h2>Reels del mes</h2>
+          <div class="subtitle">Guiones de voz en off + lista de B-roll · todos editables</div>
+        </div>
+      </div>
+      <div id="reelsBody"></div>
+    </section>
+
+    <!-- TAB: PILARES -->
+    <section class="tab-content" id="tab-pillars">
+      <div class="section-header">
+        <div>
+          <h2>Pilares de contenido</h2>
+          <div class="subtitle">Cómo se distribuye el mes entre los 6 pilares</div>
+        </div>
+      </div>
+      <div class="pillars-grid" id="pillarsBody"></div>
+    </section>
+
+    <!-- TAB: CAMPAÑAS ADS -->
+    <section class="tab-content" id="tab-ads">
+      <div class="section-header">
+        <div>
+          <h2>Estrategia de campañas pagas</h2>
+          <div class="subtitle">3 campañas activas para junio · piezas, audiencias y presupuesto sugerido</div>
+        </div>
+      </div>
+      <div id="adsBody"></div>
+    </section>
+
+    <!-- TAB: SETTINGS -->
+    <section class="tab-content" id="tab-settings">
+      <div class="section-header">
+        <div>
+          <h2>Configuración</h2>
+          <div class="subtitle">Exportar, importar y restaurar contenido del planner</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Exportar contenido</h3>
+        <p class="desc">Descargá un archivo JSON con todo el plan actual. Útil para compartir con el equipo o hacer backup antes de cambios grandes.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnExport">⬇ Descargar JSON</button>
+          <button class="btn" id="btnPrint">🖨 Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Importar contenido</h3>
+        <p class="desc">Subí un JSON exportado previamente. Reemplaza el contenido actual (te recomendamos exportar primero).</p>
+        <div class="btn-row">
+          <label class="btn" for="fileImport">⬆ Subir archivo JSON</label>
+          <input type="file" id="fileImport" accept=".json">
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Restaurar defaults</h3>
+        <p class="desc">Borra todos tus cambios y vuelve al contenido original. <strong>Esta acción no se puede deshacer.</strong></p>
+        <div class="btn-row">
+          <button class="btn btn-danger" id="btnReset">↺ Restaurar contenido por defecto</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Estado del guardado</h3>
+        <p class="desc">Todos los cambios se guardan automáticamente en tu navegador (localStorage). <strong>No se guardan en la nube.</strong> Si querés compartir el planner con tu equipo, exportá el JSON y compartilo, o subí el sitio modificado a Netlify.</p>
+        <p class="desc" style="margin-top:10px;font-size:12px;color:var(--text-muted);">Última edición: <span id="lastEdit">—</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
